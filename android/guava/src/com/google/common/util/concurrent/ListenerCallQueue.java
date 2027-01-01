@@ -75,7 +75,12 @@ final class ListenerCallQueue<L> {
   public void addListener(L listener, Executor executor) {
     checkNotNull(listener, "listener");
     checkNotNull(executor, "executor");
-    listeners.add(new PerListenerQueue<>(listener, executor));
+    for (PerListenerQueue<L> existing : listeners) {
+        if (existing.listener == listener && existing.executor == executor) {
+          return;
+        }
+      }
+      listeners.add(new PerListenerQueue<>(listener, executor));
   }
 
   /**
