@@ -76,7 +76,7 @@ public class ListenerCallQueueTest extends TestCase {
     queue.addListener(listener, directExecutor());
     queue.addListener(listener, directExecutor());
     Multiset<Object> counters = ConcurrentHashMultiset.create();
-    queue.enqueue(event(counters, 1));
+    queue.enqueue(incrementingEvent(counters, listener, 1));
     queue.dispatch();
     assertThat(counters).containsExactly(listener);
   }
