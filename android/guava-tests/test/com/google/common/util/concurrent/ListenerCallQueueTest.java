@@ -70,6 +70,17 @@ public class ListenerCallQueueTest extends TestCase {
     assertEquals(multiset(listener, 4), counters);
   }
 
+  public void testAddListener_duplicateRegistrationIgnored() {
+    Object listener = new Object();
+    ListenerCallQueue<Object> queue = new ListenerCallQueue<>();
+    queue.addListener(listener, directExecutor());
+    queue.addListener(listener, directExecutor());
+    Multiset<Object> counters = ConcurrentHashMultiset.create();
+    queue.enqueue(incrementingEvent(counters, listener, 1));
+    queue.dispatch();
+    assertThat(counters).containsExactly(listener);
+  }
+
   public void testEnqueueAndDispatch_multipleListeners() {
     Object listener1 = new Object();
     ListenerCallQueue<Object> queue = new ListenerCallQueue<>();
